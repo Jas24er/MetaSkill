@@ -93,7 +93,7 @@ Añade `/contract`, `/verify`, `/handoff`, el subagente `metaskill-reviewer`, un
 **GitHub Action** ([docs/GITHUB_ACTION.md](./docs/GITHUB_ACTION.md)):
 
 ```yaml
-- uses: Jas24er/MetaSkill@main
+- uses: Jas24er/MetaSkill@v0.2.0
   with:
     contract: SPEC.md
     post-pr-comment: "true"
