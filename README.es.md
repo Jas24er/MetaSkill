@@ -65,11 +65,13 @@ Cómo leerlas:
 **CLI (cualquier host):**
 
 ```bash
-npx mtsk init            # mínimo: AGENTS.md, SPEC.md, .agents/skills/metaskill/, adaptador del host
-npx mtsk contract validate
-npx mtsk verify          # ejecuta las comprobaciones y escribe .agents/evidence/report.{md,json}
-npx mtsk review          # sesión de revisión independiente (sin el razonamiento del autor)
+npx @metaskill/cli init            # mínimo: AGENTS.md, SPEC.md, .agents/skills/metaskill/, adaptador del host
+npx @metaskill/cli contract validate
+npx @metaskill/cli verify          # ejecuta las comprobaciones y escribe .agents/evidence/report.{md,json}
+npx @metaskill/cli review          # sesión de revisión independiente (sin el razonamiento del autor)
 ```
+
+Para tener el comando `mtsk` en el PATH (los hooks de parada de Claude Code y Antigravity lo usan si está disponible), instálalo una vez con `npm install -g @metaskill/cli`.
 
 `mtsk init --full` añade además `PROJECT_STATE.md`, `inputs/`, `preview/` y un perfil del equipo. En nuestra prueba de instalación empaquetada, instalar → `init` → `contract validate` → `verify` produjo un informe `verified` en 177 s, incluyendo `npm pack` y `npm install`.
 
@@ -84,9 +86,9 @@ npx mtsk review          # sesión de revisión independiente (sin el razonamien
 
 Añade `/contract`, `/verify`, `/handoff`, el subagente `metaskill-reviewer`, un hook `SessionStart` (carga el contrato y el siguiente paso) y un hook `Stop` que bloquea el "listo" mientras falte evidencia.
 
-**Codex:** `npx mtsk init --agents codex` — Codex lee `AGENTS.md` y `.agents/skills/metaskill/`; MetaSkill también escribe un perfil recomendado de solo lectura en `.codex/config.metaskill.toml` y hooks en `.codex/hooks.metaskill.json`. Revisión independiente: `mtsk review --host codex`.
+**Codex:** `npx @metaskill/cli init --agents codex` — Codex lee `AGENTS.md` y `.agents/skills/metaskill/`; MetaSkill también escribe un perfil recomendado de solo lectura en `.codex/config.metaskill.toml` y hooks en `.codex/hooks.metaskill.json`. Revisión independiente: `mtsk review --host codex`.
 
-**Antigravity:** `npx mtsk init --agents antigravity` — instala `.agents/skills/metaskill/` y `.agents/hooks.json`; el plugin en [plugins/antigravity](./plugins/antigravity/) añade skills de contrato, verificación y traspaso. Las capturas y grabaciones del navegador van en `preview/` y se citan en `.agents/evidence/`.
+**Antigravity:** `npx @metaskill/cli init --agents antigravity` — instala `.agents/skills/metaskill/` y `.agents/hooks.json`; el plugin en [plugins/antigravity](./plugins/antigravity/) añade skills de contrato, verificación y traspaso. Las capturas y grabaciones del navegador van en `preview/` y se citan en `.agents/evidence/`.
 
 **GitHub Action** ([docs/GITHUB_ACTION.md](./docs/GITHUB_ACTION.md)):
 

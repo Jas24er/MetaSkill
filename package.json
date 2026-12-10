@@ -1,5 +1,5 @@
 {
-  "name": "mtsk",
+  "name": "@metaskill/cli",
   "version": "0.2.0",
   "description": "(Demo) MetaSkill: your AI coding agent doesn't say \"done\" until it proves it. Before (contract) · During (verifiable steps) · After (independent review + evidence report) for Claude Code, Codex, and Antigravity.",
   "license": "Apache-2.0",
@@ -16,8 +16,10 @@
     "node": ">=20.0.0"
   },
   "bin": {
-    "mtsk": "./dist/index.js",
-    "metaskill": "./dist/index.js"
+    "mtsk": "./dist/index.js"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "exports": {
     "./schemas": {

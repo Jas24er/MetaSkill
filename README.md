@@ -65,11 +65,13 @@ Read these honestly:
 **CLI (any host):**
 
 ```bash
-npx mtsk init            # minimal: AGENTS.md, SPEC.md, .agents/skills/metaskill/, host adapter
-npx mtsk contract validate
-npx mtsk verify          # runs the checks, writes .agents/evidence/report.{md,json}
-npx mtsk review          # independent reviewer session (no author reasoning)
+npx @metaskill/cli init            # minimal: AGENTS.md, SPEC.md, .agents/skills/metaskill/, host adapter
+npx @metaskill/cli contract validate
+npx @metaskill/cli verify          # runs the checks, writes .agents/evidence/report.{md,json}
+npx @metaskill/cli review          # independent reviewer session (no author reasoning)
 ```
+
+To get the `mtsk` command on your PATH (the Claude Code and Antigravity stop hooks call it when it is there), install it once with `npm install -g @metaskill/cli`.
 
 `mtsk init --full` also adds `PROJECT_STATE.md`, `inputs/`, `preview/`, and a probe profile. In our packaged-install smoke test, install → `init` → `contract validate` → `verify` produced a `verified` evidence report in 177 s, including `npm pack` and `npm install`.
 
@@ -84,9 +86,9 @@ npx mtsk review          # independent reviewer session (no author reasoning)
 
 Adds `/contract`, `/verify`, `/handoff`, the `metaskill-reviewer` subagent, a `SessionStart` hook (loads contract + next step) and a `Stop` hook that blocks "done" while the contract lacks evidence.
 
-**Codex:** `npx mtsk init --agents codex` — Codex reads `AGENTS.md` and `.agents/skills/metaskill/`; MetaSkill also writes a recommended read-only profile in `.codex/config.metaskill.toml` and hooks in `.codex/hooks.metaskill.json`. Independent review: `mtsk review --host codex`.
+**Codex:** `npx @metaskill/cli init --agents codex` — Codex reads `AGENTS.md` and `.agents/skills/metaskill/`; MetaSkill also writes a recommended read-only profile in `.codex/config.metaskill.toml` and hooks in `.codex/hooks.metaskill.json`. Independent review: `mtsk review --host codex`.
 
-**Antigravity:** `npx mtsk init --agents antigravity` — installs `.agents/skills/metaskill/` and `.agents/hooks.json`; the plugin in [plugins/antigravity](./plugins/antigravity/) adds contract / verify / handoff skills. Browser screenshots and recordings go in `preview/` and are cited in `.agents/evidence/`.
+**Antigravity:** `npx @metaskill/cli init --agents antigravity` — installs `.agents/skills/metaskill/` and `.agents/hooks.json`; the plugin in [plugins/antigravity](./plugins/antigravity/) adds contract / verify / handoff skills. Browser screenshots and recordings go in `preview/` and are cited in `.agents/evidence/`.
 
 **GitHub Action** ([docs/GITHUB_ACTION.md](./docs/GITHUB_ACTION.md)):
 

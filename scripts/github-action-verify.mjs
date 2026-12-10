@@ -24,7 +24,7 @@ function resolveCliEntry(actionRoot, workDir) {
   const fromAction = path.join(actionRoot, "dist", "index.js");
   if (existsSync(fromAction)) return { cmd: process.execPath, prefixArgs: [fromAction] };
 
-  const localBin = path.join(workDir, "node_modules", "mtsk", "dist", "index.js");
+  const localBin = path.join(workDir, "node_modules", "@metaskill", "cli", "dist", "index.js");
   if (existsSync(localBin)) return { cmd: process.execPath, prefixArgs: [localBin] };
 
   return { cmd: "mtsk", prefixArgs: [] };

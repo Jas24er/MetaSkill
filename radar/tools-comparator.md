@@ -10,7 +10,7 @@ Activate this module on demand whenever tool feasibility, execution cost, or har
 | :--- | :--- | :--- |
 | **`totalRamGb < 16` or no dedicated GPU (`vramMb < 6000`)** | Deterministic tools (`ffmpeg`, `sox`, `playwright`, `gitleaks`, `semgrep`, Postgres) run fast. Heavy local AI models (`whisper large-v3`, local LLMs, local video diffusion) will OOM or crawl on CPU. | Recommend deterministic local `$0` tools for cutting/encoding/scanning + lightweight `faster-whisper small` OR cheap pay-per-use cloud APIs for heavy AI inference. |
 | **`totalRamGb >= 16` + NVIDIA GPU (`vramMb >= 8000`) or Apple Silicon (`>= 16GB` unified)** | Local transcription (`faster-whisper`), hardware-accelerated encoding (`h264_nvenc` / VideoToolbox), Docker Compose stacks, and medium local models run reliably at `$0`. | Recommend full `$0` local pipeline first; note cloud options only when massive parallel batch scale is needed. |
-| **Missing required CLI in `binaries`** | Pipeline scripts will fail until installed. | Provide exact OS install command from `npx mtsk doctor` (e.g., `winget` on Windows, `brew` on macOS, `apt` on Linux). |
+| **Missing required CLI in `binaries`** | Pipeline scripts will fail until installed. | Provide exact OS install command from `npx @metaskill/cli doctor` (e.g., `winget` on Windows, `brew` on macOS, `apt` on Linux). |
 
 ---
 
